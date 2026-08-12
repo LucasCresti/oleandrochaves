@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Leandro | Treinamento e Mentoria Musical</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0F2D5C',      /* Midnight Blue */
+              purple: '#6E3AFF',    /* Worship Purple */
+              green: '#22C55E',     /* Success Green */
+              greenHover: '#16a34a',
+              gold: '#F4B400',      /* Gold */
+              bgLight: '#F8F9FB',   /* Fundo Secundário */
+              textMain: '#1F2937',  /* Texto Principal */
+              textSub: '#6B7280'    /* Texto Secundário */
+            }
+          },
+          fontFamily: {
+            title: ['Montserrat', 'Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+            handwriting: ['Caveat', 'cursive']
+          },
+          borderRadius: {
+            'btn': '14px',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Fontes Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Inter', sans-serif; color: #1F2937; }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; }
+    .font-handwriting { font-family: 'Caveat', cursive; }
+    
+    /* Efeito Padrão dos Botões */
+    .btn-primary {
+      background-color: #22C55E;
+      color: #FFFFFF;
+      font-weight: 700;
+      border-radius: 14px;
+      box-shadow: 0 4px 14px rgba(34, 197, 94, 0.35);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .btn-primary:hover {
+      background-color: #16a34a;
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(34, 197, 94, 0.45);
+    }
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    /* Animações dos Cards */
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(15, 45, 92, 0.08);
+    }
+    
+    /* Troca de cor do ícone no hover */
+    .icon-hover-container:hover .icon-target {
+      color: #6E3AFF;
+    }
+  </style>
+</head>
+<body class="bg-white antialiased selection:bg-brand-purple selection:text-white">
+
+  <!-- ==================== MENU (DESKTOP + MOBILE) ==================== -->
+  <header class="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2">
+    
+      <!-- Logo -->
+      <a href="#" class="flex flex-col gap-0.5 min-w-0">
+        <div class="flex items-center gap-1.5 text-lg sm:text-2xl font-black text-brand-navy tracking-tight whitespace-nowrap">
+          <span>LEANDRO CHAVES</span>
+          <span class="w-2 h-2 rounded-full bg-brand-purple flex-shrink-0"></span>
+        </div>
+        <span class="text-[11px] sm:text-xs font-semibold text-gray-700 tracking-normal leading-tight">
+          Ensino Musical para igreja • Diretor Musical
+        </span>
+      </a>
+
+      <!-- Links Desktop (Visíveis apenas no Computador) -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-brand-textMain">
+        <a href="#inicio" class="hover:text-brand-purple transition-colors">Início</a>
+        <a href="#diferenciais" class="hover:text-brand-purple transition-colors">Diferenciais</a>
+        <a href="#aulas" class="hover:text-brand-purple transition-colors">Aulas</a>
+        <a href="#como-funciona" class="hover:text-brand-purple transition-colors">Como Funciona</a>
+        <a href="#sobre" class="hover:text-brand-purple transition-colors">Sobre</a>
+        <a href="curso.html" class="text-brand-purple font-bold hover:opacity-80 transition-opacity">Outros Cursos</a>
+        <a href="workshop.html" class="text-brand-purple font-bold hover:opacity-80 transition-opacity">Workshop</a>
+  </a>
+      </nav>
+
+      <!-- Botão CTA Desktop + Botão Hambúrguer Mobile -->
+      <div class="flex items-center gap-3">
+        <!-- CTA Desktop -->
+        <a href="https://wa.me/5511983124023" target="_blank" class="hidden sm:inline-block btn-primary px-5 py-2.5 text-xs sm:text-sm whitespace-nowrap">
+          AGENDAR AULA
+        </a>
+
+        <!-- Botão Hambúrguer (Visível apenas no Celular) -->
+        <button id="menu-btn" type="button" class="md:hidden p-2 text-brand-navy hover:text-brand-purple focus:outline-none" aria-label="Abrir Menu">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Menu Dropdown Mobile (Aparece ao clicar no hambúrguer) -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200 px-4 pt-2 pb-6 space-y-3 shadow-lg">
+      <a href="#inicio" class="mobile-link block py-2 text-base font-semibold text-brand-navy hover:text-brand-purple border-b border-gray-50">Início</a>
+      <a href="#diferenciais" class="mobile-link block py-2 text-base font-semibold text-brand-navy hover:text-brand-purple border-b border-gray-50">Diferenciais</a>
+      <a href="#aulas" class="mobile-link block py-2 text-base font-semibold text-brand-navy hover:text-brand-purple border-b border-gray-50">Aulas</a>
+      <a href="#como-funciona" class="mobile-link block py-2 text-base font-semibold text-brand-navy hover:text-brand-purple border-b border-gray-50">Como Funciona</a>
+      <a href="#sobre" class="mobile-link block py-2 text-base font-semibold text-brand-navy hover:text-brand-purple border-b border-gray-50">Sobre</a>
+      <a href="curso.html" class="mobile-link block py-2 text-base font-bold text-brand-purple border-b border-gray-50">Outros Cursos</a>
+      <a href="workshop.html" class="mobile-link block py-2 text-base font-bold text-brand-purple border-b border-gray-50">Worskshop</a>
+      <div class="pt-2">
+        <a href="https://wa.me/5511983124023" target="_blank" class="btn-primary w-full text-center py-3 block text-sm">
+          AGENDAR AULA EXPERIMENTAL
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== PRIMEIRA DOBRA ==================== -->
+  <section id="inicio" class="py-16 md:py-24 bg-white overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- FOTO NA ESQUERDA -->
+        <div class="lg:col-span-5 relative order-2 lg:order-1">
+          <div class="absolute -inset-4 bg-brand-bgLight rounded-3xl transform -rotate-2 -z-10"></div>
+          <img 
+            src="./img/Le2.jpeg" 
+            alt="Leandro - Músico e Mentor" 
+            class="rounded-2xl shadow-xl w-full object-cover aspect-[4/5]"
+          >
+        </div>
+
+        <!-- TEXTO NA DIREITA -->
+        <div class="lg:col-span-7 order-1 lg:order-2">
+          <h1 class="text-3xl sm:text-4xl md:text-5xl font-black text-brand-navy leading-tight mb-6">
+            Eleve o seu nível musical e toque na igreja com excelência 
+            <span class="block text-brand-purple mt-2">
+              Aulas 100% ao vivo
+            </span>
+          </h1>
+          
+          <!-- Prova Social do Topo -->
+          <div class="flex items-center gap-3 pt-4 border-t border-gray-100">
+            <div class="flex text-brand-gold text-lg">
+              ★★★★★
+            </div>
+            <span class="text-sm font-semibold text-brand-navy">
+              Mais de 15 anos de experiência desenvolvendo músicos
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SEÇÃO 1: NÃO É UM CURSO GRAVADO ==================== -->
+  <section id="diferenciais" class="py-20 bg-brand-bgLight border-y border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Texto Esquerda -->
+        <div class="lg:col-span-5 text-center lg:text-left">
+          <h2 class="text-3xl sm:text-4xl font-black text-brand-navy leading-tight mb-3">
+            NÃO É UM <br class="hidden lg:block"/>CURSO GRAVADO.
+          </h2>
+          <p class="text-3xl sm:text-4xl font-bold text-brand-purple font-handwriting mb-6">
+            É AULA AO VIVO.
+          </p>
+          <p class="text-brand-textSub text-base sm:text-lg leading-relaxed">
+            Aqui você tem acompanhamento de verdade para evoluir com segurança e propósito.
+          </p>
+        </div>
+
+        <!-- Tabela Comparativa Direita -->
+        <div class="lg:col-span-7 bg-white rounded-3xl p-4 sm:p-6 shadow-xl border border-gray-100">
+          <div class="grid grid-cols-2 gap-2 text-center text-xs sm:text-sm font-bold uppercase tracking-wider mb-4">
+            <div class="bg-brand-navy text-white py-3 px-2 rounded-xl">Outros Cursos</div>
+            <div class="bg-brand-purple text-white py-3 px-2 rounded-xl">Nossas Aulas</div>
+          </div>
+
+          <div class="space-y-3">
+            <!-- Linha 1 -->
+            <div class="grid grid-cols-2 gap-2 p-3 bg-gray-50 rounded-xl items-center text-xs sm:text-sm">
+              <div class="flex items-center gap-2 text-gray-500 font-medium">
+                <span class="text-red-500 text-base">🚫</span> Aulas gravadas
+              </div>
+              <div class="flex items-center gap-2 text-brand-navy font-semibold">
+                <span class="text-brand-green text-base">✅</span> Professor ao vivo
+              </div>
+            </div>
+
+            <!-- Linha 2 -->
+            <div class="grid grid-cols-2 gap-2 p-3 bg-gray-50 rounded-xl items-center text-xs sm:text-sm">
+              <div class="flex items-center gap-2 text-gray-500 font-medium">
+                <span class="text-red-500 text-base">🚫</span> Sem acompanhamento
+              </div>
+              <div class="flex items-center gap-2 text-brand-navy font-semibold">
+                <span class="text-brand-green text-base">✅</span> Plano personalizado
+              </div>
+            </div>
+
+            <!-- Linha 3 -->
+            <div class="grid grid-cols-2 gap-2 p-3 bg-gray-50 rounded-xl items-center text-xs sm:text-sm">
+              <div class="flex items-center gap-2 text-gray-500 font-medium">
+                <span class="text-red-500 text-base">🚫</span> Estuda sozinho
+              </div>
+              <div class="flex items-center gap-2 text-brand-navy font-semibold">
+                <span class="text-brand-green text-base">✅</span> Correção em tempo real
+              </div>
+            </div>
+
+            <!-- Linha 4 -->
+            <div class="grid grid-cols-2 gap-2 p-3 bg-gray-50 rounded-xl items-center text-xs sm:text-sm">
+              <div class="flex items-center gap-2 text-gray-500 font-medium">
+                <span class="text-red-500 text-base">🚫</span> Mesmo conteúdo para todos
+              </div>
+              <div class="flex items-center gap-2 text-brand-navy font-semibold">
+                <span class="text-brand-green text-base">✅</span> Cada aluno no seu ritmo
+              </div>
+            </div>
+
+            <!-- Linha 5 -->
+            <div class="grid grid-cols-2 gap-2 p-3 bg-gray-50 rounded-xl items-center text-xs sm:text-sm">
+              <div class="flex items-center gap-2 text-gray-500 font-medium">
+                <span class="text-red-500 text-base">🚫</span> Dúvidas limitadas
+              </div>
+              <div class="flex items-center gap-2 text-brand-navy font-semibold">
+                <span class="text-brand-green text-base">✅</span> Tire dúvidas durante a aula
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SEÇÃO 2: VOCÊ SE IDENTIFICA ==================== -->
+  <section class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <h2 class="text-2xl sm:text-3xl font-black text-brand-navy tracking-tight">
+          VOCÊ SE IDENTIFICA COM ALGUMA DESSAS SITUAÇÕES?
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4">
+        
+        <!-- Situation 1 -->
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center card-hover flex flex-col items-center justify-center">
+          <div class="w-12 h-12 bg-purple-50 text-brand-purple rounded-xl flex items-center justify-center text-2xl mb-4">
+            🤲
+          </div>
+          <p class="text-xs font-semibold text-brand-navy leading-snug">
+            Quero tocar no ministério de louvor da minha igreja.
+          </p>
+        </div>
+
+        <!-- Situation 2 -->
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center card-hover flex flex-col items-center justify-center">
+          <div class="w-12 h-12 bg-purple-50 text-brand-purple rounded-xl flex items-center justify-center text-2xl mb-4">
+            🎼
+          </div>
+          <p class="text-xs font-semibold text-brand-navy leading-snug">
+            Quero abandonar as cifras e tocar de ouvido.
+          </p>
+        </div>
+
+        <!-- Situation 3 -->
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center card-hover flex flex-col items-center justify-center">
+          <div class="w-12 h-12 bg-purple-50 text-brand-purple rounded-xl flex items-center justify-center text-2xl mb-4">
+            🎤
+          </div>
+          <p class="text-xs font-semibold text-brand-navy leading-snug">
+            Quero tocar com confiança durante os cultos.
+          </p>
+        </div>
+
+        <!-- Situation 4 -->
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center card-hover flex flex-col items-center justify-center">
+          <div class="w-12 h-12 bg-purple-50 text-brand-purple rounded-xl flex items-center justify-center text-2xl mb-4">
+            📈
+          </div>
+          <p class="text-xs font-semibold text-brand-navy leading-snug">
+            Já toco, mas quero evoluir.
+          </p>
+        </div>
+
+        <!-- Situation 5 -->
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center card-hover flex flex-col items-center justify-center">
+          <div class="w-12 h-12 bg-purple-50 text-brand-purple rounded-xl flex items-center justify-center text-2xl mb-4">
+            📖
+          </div>
+          <p class="text-xs font-semibold text-brand-navy leading-snug">
+            Quero entender música de verdade.
+          </p>
+        </div>
+
+        <!-- Situation 6 -->
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center card-hover flex flex-col items-center justify-center">
+          <div class="w-12 h-12 bg-purple-50 text-brand-purple rounded-xl flex items-center justify-center text-2xl mb-4">
+            🎵
+          </div>
+          <p class="text-xs font-semibold text-brand-navy leading-snug">
+            Quero aprender da forma certa.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SEÇÃO 3: COMO FUNCIONAM AS AULAS ==================== -->
+  <section id="como-funciona" class="py-20 bg-brand-bgLight border-t border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16">
+        <h2 class="text-2xl sm:text-3xl font-black text-brand-navy tracking-tight mb-2">
+          COMO FUNCIONAM AS AULAS?
+        </h2>
+        <p class="text-brand-textSub text-sm">Quatro passos simples para transformar sua técnica musical</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 relative">
+        
+        <!-- Passo 1 -->
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm relative flex flex-col items-center text-center">
+          <div class="w-14 h-14 bg-purple-50 text-brand-purple rounded-2xl flex items-center justify-center text-2xl mb-4">
+            📅
+          </div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-6 h-6 bg-brand-green text-white font-bold rounded-full text-xs flex items-center justify-center">1</span>
+            <h3 class="font-bold text-brand-navy text-sm sm:text-base">Agende sua aula experimental</h3>
+          </div>
+          <p class="text-xs text-brand-textSub leading-relaxed">
+            Conversamos sobre seus objetivos e entendemos o seu momento.
+          </p>
+        </div>
+
+        <!-- Passo 2 -->
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm relative flex flex-col items-center text-center">
+          <div class="w-14 h-14 bg-purple-50 text-brand-purple rounded-2xl flex items-center justify-center text-2xl mb-4">
+            👤
+          </div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-6 h-6 bg-brand-green text-white font-bold rounded-full text-xs flex items-center justify-center">2</span>
+            <h3 class="font-bold text-brand-navy text-sm sm:text-base">Receba seu plano personalizado</h3>
+          </div>
+          <p class="text-xs text-brand-textSub leading-relaxed">
+            Montamos um plano de estudos exclusivo para o que você precisa aprender.
+          </p>
+        </div>
+
+        <!-- Passo 3 -->
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm relative flex flex-col items-center text-center">
+          <div class="w-14 h-14 bg-purple-50 text-brand-purple rounded-2xl flex items-center justify-center text-2xl mb-4">
+            📹
+          </div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-6 h-6 bg-brand-green text-white font-bold rounded-full text-xs flex items-center justify-center">3</span>
+            <h3 class="font-bold text-brand-navy text-sm sm:text-base">Participe das aulas 100% ao vivo</h3>
+          </div>
+          <p class="text-xs text-brand-textSub leading-relaxed">
+            Você tem aulas individuais comigo, tira dúvidas e recebe correções em tempo real.
+          </p>
+        </div>
+
+        <!-- Passo 4 -->
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm relative flex flex-col items-center text-center">
+          <div class="w-14 h-14 bg-purple-50 text-brand-purple rounded-2xl flex items-center justify-center text-2xl mb-4">
+            📈
+          </div>
+          <div class="flex items-center gap-2 mb-2">
+            <span class="w-6 h-6 bg-brand-green text-white font-bold rounded-full text-xs flex items-center justify-center">4</span>
+            <h3 class="font-bold text-brand-navy text-sm sm:text-base">Evolua e sirva com mais excelência</h3>
+          </div>
+          <p class="text-xs text-brand-textSub leading-relaxed">
+            Acompanhamos sua evolução para que você alcance seus objetivos no ministério.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PROVA SOCIAL ==================== -->
+  <section class="py-12 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+        
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center card-hover">
+          <div class="text-3xl mb-2">🎓</div>
+          <div class="text-2xl font-black text-brand-navy">15+</div>
+          <div class="text-xs font-medium text-brand-textSub">Anos de Experiência</div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center card-hover">
+          <div class="text-3xl mb-2">🌎</div>
+          <div class="text-2xl font-black text-brand-navy">Alunos</div>
+          <div class="text-xs font-medium text-brand-textSub">Brasil + Exterior</div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center card-hover">
+          <div class="text-3xl mb-2">🤓</div>
+          <div class="text-2xl font-black text-brand-navy">+1000</div>
+          <div class="text-xs font-medium text-brand-textSub">Alunos</div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center card-hover">
+          <div class="text-3xl mb-2">🎵</div>
+          <div class="text-2xl font-black text-brand-navy">Ao Vivo</div>
+          <div class="text-xs font-medium text-brand-textSub">Aulas Personalizadas</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CARDS DOS INSTRUMENTOS ==================== -->
+  <section id="aulas" class="py-20 bg-brand-bgLight">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-3xl font-black text-brand-navy mb-3">Escolha seu Instrumento</h2>
+        <p class="text-brand-textSub">Aulas individuais focadas no seu nível atual</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="bg-white p-8 rounded-2xl border border-gray-100 card-hover flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 bg-blue-50 text-brand-navy rounded-xl flex items-center justify-center text-2xl font-bold mb-6">🎹</div>
+            <h3 class="text-xl font-bold text-brand-textMain mb-2">Teclado e Piano</h3>
+            <p class="text-sm text-brand-textSub mb-6">Harmonia moderna, rearmonização, ritmos e acompanhamento para adoração.</p>
+          </div>
+          <a href="https://wa.me/5511983124023" target="_blank" class="btn-primary py-2.5 text-xs text-center block w-full">SAIBA MAIS</a>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="bg-white p-8 rounded-2xl border border-gray-100 card-hover flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 bg-blue-50 text-brand-navy rounded-xl flex items-center justify-center text-2xl font-bold mb-6">🎸</div>
+            <h3 class="text-xl font-bold text-brand-textMain mb-2">Violão e Guitarra</h3>
+            <p class="text-sm text-brand-textSub mb-6">Campos harmônicos, solos, timbragem e presença de palco.</p>
+          </div>
+          <a href="https://wa.me/5511983124023" target="_blank" class="btn-primary py-2.5 text-xs text-center block w-full">SAIBA MAIS</a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="bg-white p-8 rounded-2xl border border-gray-100 card-hover flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 bg-blue-50 text-brand-navy rounded-xl flex items-center justify-center text-2xl font-bold mb-6">🎤</div>
+            <h3 class="text-xl font-bold text-brand-textMain mb-2">Técnica Vocal</h3>
+            <p class="text-sm text-brand-textSub mb-6">Afinação, respiração, percepção musical e condução de louvor.</p>
+          </div>
+          <a href="https://wa.me/5511983124023" target="_blank" class="btn-primary py-2.5 text-xs text-center block w-full">SAIBA MAIS</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== QUEM É O LEANDRO ==================== -->
+  <section id="sobre" class="py-20 bg-brand-navy text-white relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Foto -->
+        <div class="lg:col-span-5">
+          <img 
+            src="./img/Leandro.jpeg" 
+            alt="Leandro" 
+            class="rounded-2xl shadow-2xl border-4 border-white/10 w-full object-cover"
+          >
+        </div>
+
+        <!-- Conteúdo -->
+        <div class="lg:col-span-7">
+          <h2 class="text-3xl sm:text-4xl font-black mb-6">Quem é o Leandro</h2>
+          <p class="text-gray-300 leading-relaxed mb-8">
+            Com mais de 15 anos dedicados ao ensino musical e à ministração em igrejas no Brasil e no Exterior, desenvolvi uma metodologia focada no desenvolvimento Prático, Espiritual e Técnico.
+          </p>
+
+          <!-- Caixa Destaque Slogan Verde -->
+          <div class="bg-brand-green text-white p-6 rounded-2xl shadow-xl font-bold text-xl sm:text-2xl leading-snug">
+            🎵 Ajudo músicos da igreja a evoluírem com propósito!
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== MISSÃO ==================== -->
+  <section class="py-20 bg-gradient-to-b from-brand-navy to-brand-purple text-white text-center">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-4xl mb-4">🙏</div>
+      <h2 class="text-3xl font-black mb-6">Nossa Missão</h2>
+      <p class="text-lg sm:text-xl font-medium text-purple-100 leading-relaxed">
+        “Acreditamos que a excelência técnica associada ao propósito é a ferramenta mais poderosa para servir com verdade e transformar vidas através da música.”
+      </p>
+    </div>
+  </section>
+
+  <!-- ==================== CTA FINAL ==================== -->
+  <section id="agendar" class="py-20 bg-brand-navy text-white text-center">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <h2 class="text-3xl sm:text-4xl font-black mb-4">
+        Está pronto para desenvolver o talento que Deus colocou em suas mãos?
+      </h2>
+      <p class="text-gray-300 mb-8 max-w-xl mx-auto">
+        Agende sua aula experimental e dê o primeiro passo rumo à sua evolução hoje mesmo.
+      </p>
+      
+      <a href="https://wa.me/5511983124023" target="_blank" class="btn-primary inline-block text-lg px-10 py-5 w-full sm:w-auto">
+        🟢 AGENDAR AULA EXPERIMENTAL GRATUITA
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== RODAPÉ ==================== -->
+  <footer class="bg-brand-navy border-t border-white/10 text-gray-400 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+      <a href="#" class="text-2xl font-black text-white">LEANDRO CHAVES<span class="text-brand-purple">.</span></a>
+      <p class="text-sm text-center">© 2026 Leandro - Todos os direitos reservados.</p>
+      <div class="flex gap-6 text-sm text-white font-medium">
+        <a href="https://www.instagram.com/leandro.chavees/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-green transition-colors">Instagram</a>
+        <a href="https://www.youtube.com/@LeandroChaveeskeys" target="_blank" rel="noopener noreferrer" class="hover:text-brand-green transition-colors">YouTube</a>
+        <a href="https://wa.me/5511983124023" target="_blank" rel="noopener noreferrer" class="hover:text-brand-green transition-colors">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== BOTÃO FLUTUANTE WHATSAPP ==================== -->
+  <div class="fixed bottom-6 right-6 z-50">
+    <a 
+      href="https://wa.me/5511983124023" 
+      target="_blank" 
+      aria-label="Falar no WhatsApp"
+      class="flex items-center justify-center w-14 h-14 bg-brand-green text-white rounded-full shadow-2xl transition-all duration-300 hover:scale-110 active:scale-95"
+    >
+      <svg class="w-8 h-8 fill-current" viewBox="0 0 24 24">
+        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946.003-6.556 5.338-11.891 11.893-11.891 3.181.001 6.167 1.24 8.413 3.488 2.245 2.248 3.481 5.236 3.48 8.414-.003 6.557-5.338 11.892-11.893 11.892-1.99-.001-3.951-.5-5.688-1.448l-6.305 1.654zm6.597-3.807c1.676.995 3.276 1.591 5.392 1.592 5.448 0 9.886-4.434 9.889-9.885.002-5.462-4.415-9.89-9.881-9.892-5.452 0-9.887 4.434-9.889 9.884-.001 2.225.651 3.891 1.746 5.634l-.999 3.648 3.742-.981zm11.387-5.464c-.074-.124-.272-.198-.57-.347-.297-.149-1.758-.868-2.031-.967-.272-.099-.47-.149-.669.149-.198.297-.768.967-.941 1.165-.173.198-.347.223-.644.074-.297-.149-1.255-.462-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.521.151-.172.2-.296.3-.495.099-.198.05-.372-.025-.521-.075-.148-.669-1.611-.916-2.206-.242-.579-.487-.501-.669-.51l-.57-.01c-.198 0-.52.074-.792.372s-1.04 1.016-1.04 2.479 1.065 2.876 1.213 3.074c.149.198 2.095 3.2 5.076 4.487.709.306 1.263.489 1.694.626.712.226 1.36.194 1.872.118.571-.085 1.758-.719 2.006-1.413.248-.695.248-1.29.173-1.414z"/>
+      </svg>
+    </a>
+  </div>
+
+  <!-- SCRIPT JAVASCRIPT PARA FUNCIONAMENTO DO MENU MOBILE -->
+  <script>
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    // Alterna visibilidade do menu no celular ao clicar no ícone
+    menuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Fecha o menu automaticamente quando clicar em qualquer link
+    mobileLinks.forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+  </script>
+
+</body>
+</html>

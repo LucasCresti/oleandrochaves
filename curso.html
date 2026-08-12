@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Linguagem de Sinais para Ministério de Louvor | Leandro Chaves</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: '#0F2D5C',      /* Midnight Blue */
+              purple: '#6E3AFF',    /* Worship Purple */
+              green: '#22C55E',     /* Success Green */
+              greenHover: '#16a34a',
+              gold: '#F4B400',      /* Gold */
+              bgLight: '#F8F9FB',   /* Fundo Secundário */
+              textMain: '#1F2937',  /* Texto Principal */
+              textSub: '#6B7280'    /* Texto Secundário */
+            }
+          },
+          fontFamily: {
+            title: ['Montserrat', 'Poppins', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+            handwriting: ['Caveat', 'cursive']
+          },
+          borderRadius: {
+            'btn': '14px',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Fontes Google -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
+
+  <style>
+    body { font-family: 'Inter', sans-serif; color: #1F2937; }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Montserrat', sans-serif; }
+    .font-handwriting { font-family: 'Caveat', cursive; }
+    
+    /* Efeito Padrão dos Botões de Conversão */
+    .btn-primary {
+      background-color: #22C55E;
+      color: #FFFFFF;
+      font-weight: 800;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(34, 197, 94, 0.4);
+      transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .btn-primary:hover {
+      background-color: #16a34a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px rgba(34, 197, 94, 0.5);
+    }
+    .btn-primary:active {
+      transform: scale(0.97);
+    }
+
+    .card-hover {
+      transition: all 0.3s ease;
+    }
+    .card-hover:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 30px rgba(15, 45, 92, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-white antialiased selection:bg-brand-purple selection:text-white">
+
+  <!-- ==================== MENU RESPONSIVO ==================== -->
+  <header class="sticky top-0 z-50 bg-white border-b border-gray-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2">
+    
+      <!-- Logo -->
+      <a href="index.html" class="flex flex-col gap-0.5 min-w-0">
+        <div class="flex items-center gap-1.5 text-lg sm:text-2xl font-black text-brand-navy tracking-tight whitespace-nowrap">
+          <span>LEANDRO CHAVES</span>
+          <span class="w-2 h-2 rounded-full bg-brand-purple flex-shrink-0"></span>
+        </div>
+        <span class="text-[11px] sm:text-xs font-semibold text-gray-700 tracking-normal leading-tight">
+          Ensino Musical para igreja • Diretor Musical
+        </span>
+      </a>
+
+      <!-- Links Desktop -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-brand-textMain">
+        <a href="index.html" class="hover:text-brand-purple transition-colors">Voltar ao Início</a>
+        <a href="#conteudo" class="hover:text-brand-purple transition-colors">O que vai aprender</a>
+        <a href="#bonus" class="hover:text-brand-purple transition-colors">Bônus</a>
+        <a href="#depoimentos" class="hover:text-brand-purple transition-colors">Depoimentos</a>
+        <a href="#faq" class="hover:text-brand-purple transition-colors">Dúvidas</a>
+      </nav>
+
+      <!-- Botão CTA Desktop + Botão Hambúrguer Mobile -->
+      <div class="flex items-center gap-3">
+        <a href="#oferta" class="hidden sm:inline-block btn-primary px-5 py-2.5 text-xs sm:text-sm whitespace-nowrap uppercase">
+          QUERO APRENDER AGORA
+        </a>
+
+        <button id="menu-btn" type="button" class="md:hidden p-2 text-brand-navy hover:text-brand-purple focus:outline-none" aria-label="Abrir Menu">
+          <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+
+    <!-- Dropdown Mobile -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200 px-4 pt-2 pb-6 space-y-3 shadow-lg">
+      <a href="index.html" class="mobile-link block py-2 text-base font-semibold text-brand-navy hover:text-brand-purple border-b border-gray-50">Voltar ao Início</a>
+      <a href="#conteudo" class="mobile-link block py-2 text-base font-semibold text-brand-navy hover:text-brand-purple border-b border-gray-50">O que vai aprender</a>
+      <a href="#bonus" class="mobile-link block py-2 text-base font-semibold text-brand-navy hover:text-brand-purple border-b border-gray-50">Bônus Exclusivos</a>
+      <a href="#depoimentos" class="mobile-link block py-2 text-base font-semibold text-brand-navy hover:text-brand-purple border-b border-gray-50">Depoimentos</a>
+      <a href="#faq" class="mobile-link block py-2 text-base font-semibold text-brand-navy hover:text-brand-purple border-b border-gray-50">Dúvidas Frequentes</a>
+      
+      <div class="pt-2">
+        <a href="#oferta" class="mobile-link btn-primary w-full text-center py-3 block text-sm uppercase">
+          QUERO APRENDER AGORA
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== HERO (PRIMEIRA DOBRA COM TIMER E WIDGET DE PREÇO) ==================== -->
+  <section class="py-12 lg:py-16 bg-brand-navy text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <!-- TEXTO DA HERO (ESQUERDA) -->
+        <div class="lg:col-span-7">
+          <span class="inline-block bg-brand-purple/30 text-purple-200 font-bold text-xs uppercase px-3 py-1 rounded-full mb-4 border border-brand-purple/40">
+            🎓 CURSO COMPLETO
+          </span>
+          
+          <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black leading-tight mb-4 tracking-tight">
+            LINGUAGEM DE SINAIS PARA <span class="text-brand-purple">MINISTÉRIO DE LOUVOR</span>
+          </h1>
+          
+          <p class="text-base sm:text-lg text-gray-300 font-medium mb-6 leading-relaxed">
+            A solução prática para entender a regência e tocar com segurança! 
+            <strong class="block text-white">Nunca mais se perca durante o louvor.</strong>
+          </p>
+
+          <!-- Selos de Entregáveis -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
+            <div class="flex items-center gap-2 bg-white/5 p-2.5 rounded-xl border border-white/10 text-xs">
+              <span>🎥</span>
+              <span>Curso em Vídeo HD</span>
+            </div>
+            <div class="flex items-center gap-2 bg-white/5 p-2.5 rounded-xl border border-white/10 text-xs">
+              <span>📄</span>
+              <span>Apostila em PDF</span>
+            </div>
+            <div class="flex items-center gap-2 bg-white/5 p-2.5 rounded-xl border border-white/10 text-xs">
+              <span>🖨️</span>
+              <span>Guia para Impressão</span>
+            </div>
+            <div class="flex items-center gap-2 bg-white/5 p-2.5 rounded-xl border border-white/10 text-xs">
+              <span>⚡</span>
+              <span>Acesso Imediato</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- WIDGET DE CHECKOUT/PREÇO NA HERO (DIREITA) -->
+        <div class="lg:col-span-5 bg-white text-brand-navy p-6 sm:p-8 rounded-3xl shadow-2xl border border-gray-100">
+          
+          <!-- Banner do Timer -->
+          <div class="bg-red-50 border border-red-200 rounded-2xl p-3 mb-6 text-center">
+            <span class="text-[11px] font-extrabold uppercase text-red-600 tracking-wider block mb-1">
+              ⚡ Oferta por tempo limitado!
+            </span>
+            <p class="text-xs font-semibold text-gray-700 mb-2">Desconto expira em:</p>
+            
+            <!-- Contador em Regressão -->
+            <div class="flex justify-center items-center gap-2 font-black text-brand-navy">
+              <div class="bg-white border border-gray-200 px-2.5 py-1 rounded-lg text-lg sm:text-xl shadow-sm">
+                <span id="hero-hours">07</span><span class="text-[10px] font-bold text-gray-400 block -mt-1">h</span>
+              </div>
+              <span class="text-red-500 font-bold text-lg">:</span>
+              <div class="bg-white border border-gray-200 px-2.5 py-1 rounded-lg text-lg sm:text-xl shadow-sm">
+                <span id="hero-minutes">59</span><span class="text-[10px] font-bold text-gray-400 block -mt-1">m</span>
+              </div>
+              <span class="text-red-500 font-bold text-lg">:</span>
+              <div class="bg-white border border-gray-200 px-2.5 py-1 rounded-lg text-lg sm:text-xl shadow-sm text-red-600">
+                <span id="hero-seconds">59</span><span class="text-[10px] font-bold text-gray-400 block -mt-1">s</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Preço -->
+          <div class="text-center mb-6">
+            <span class="text-xs font-bold text-gray-400 line-through">De R$ 197,00</span>
+            <div class="text-xs uppercase font-bold text-brand-purple tracking-wide mt-1">Por apenas</div>
+            <div class="text-4xl sm:text-5xl font-black text-brand-green tracking-tight my-1">
+              R$ 47<span class="text-2xl font-bold">,00</span>
+            </div>
+            <span class="text-xs text-gray-500 font-medium">ou 10x de R$ 5,47 no cartão</span>
+          </div>
+
+          <a href="https://wa.me/5511983124023?text=Quero%20comprar%20o%20curso%20Linguagem%20de%20Sinais" target="_blank" class="btn-primary w-full text-center py-4 block text-base uppercase tracking-wider mb-4">
+            QUERO APRENDER AGORA
+          </a>
+
+          <div class="flex items-center justify-center gap-2 text-[11px] text-gray-500 font-semibold">
+            <span>🔒 Compra 100% Segura</span>
+            <span>•</span>
+            <span>⚡ Acesso Imediato</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== O PROBLEMA / DORES ==================== -->
+  <section class="py-16 bg-brand-bgLight border-b border-gray-100">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12">
+        <h2 class="text-2xl sm:text-3xl font-black text-brand-navy tracking-tight mb-3">
+          VOCÊ JÁ PASSOU POR ALGUMA DESSAS SITUAÇÕES?
+        </h2>
+        <p class="text-brand-textSub text-sm sm:text-base">Se você respondeu "sim" para alguma delas, este curso foi feito para você.</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
+        
+        <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm text-center card-hover flex flex-col items-center">
+          <div class="w-12 h-12 bg-red-50 text-red-500 rounded-xl flex items-center justify-center text-2xl mb-3">❓</div>
+          <p class="text-xs font-semibold text-brand-navy">O cantor mudou de música e você não entendeu.</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm text-center card-hover flex flex-col items-center">
+          <div class="w-12 h-12 bg-red-50 text-red-500 rounded-xl flex items-center justify-center text-2xl mb-3">👥</div>
+          <p class="text-xs font-semibold text-brand-navy">Todo mundo entrou no Medley e você ficou perdido.</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm text-center card-hover flex flex-col items-center">
+          <div class="w-12 h-12 bg-red-50 text-red-500 rounded-xl flex items-center justify-center text-2xl mb-3">👋</div>
+          <p class="text-xs font-semibold text-brand-navy">O líder fez um sinal e você não sabia o significado.</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm text-center card-hover flex flex-col items-center">
+          <div class="w-12 h-12 bg-red-50 text-red-500 rounded-xl flex items-center justify-center text-2xl mb-3">😟</div>
+          <p class="text-xs font-semibold text-brand-navy">Ficou inseguro e travou durante o louvor.</p>
+        </div>
+
+        <div class="bg-white p-5 rounded-2xl border border-gray-100 shadow-sm text-center card-hover flex flex-col items-center">
+          <div class="w-12 h-12 bg-red-50 text-red-500 rounded-xl flex items-center justify-center text-2xl mb-3">😓</div>
+          <p class="text-xs font-semibold text-brand-navy">Sentiu vergonha por não conseguir acompanhar a banda.</p>
+        </div>
+
+      </div>
+
+      <div class="bg-brand-purple/10 border border-brand-purple/20 text-center p-4 rounded-2xl">
+        <p class="text-brand-purple font-bold text-sm sm:text-base">
+          ✨ Chega de adivinhar o que vai acontecer no altar. Aprenda a linguagem universal do louvor!
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== O QUE VAI APRENDER (MÓDULOS) ==================== -->
+  <section id="conteudo" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl font-black text-brand-navy mb-3">O QUE VOCÊ VAI APRENDER</h2>
+        <p class="text-brand-textSub text-sm sm:text-base">Passo a passo didático, direto ao ponto e sem enrolação</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <!-- Módulo 1 -->
+        <div class="bg-brand-bgLight p-6 rounded-2xl border border-gray-100 card-hover flex flex-col justify-between">
+          <div>
+            <span class="inline-block bg-brand-navy text-white text-[10px] font-extrabold uppercase px-3 py-1 rounded-full mb-3">MÓDULO 1</span>
+            <h3 class="text-lg font-bold text-brand-navy mb-3">O que é Linguagem de Sinais</h3>
+            <p class="text-xs text-brand-textSub leading-relaxed mb-4">
+              Entenda o propósito, a importância de uma comunicação silenciosa no altar/palco e como isso eleva a dinâmica da equipe.
+            </p>
+          </div>
+          <div class="text-brand-purple text-xs font-bold flex items-center gap-1">
+            <span>💬 Introdução e Conceitos</span>
+          </div>
+        </div>
+
+        <!-- Módulo 2 -->
+        <div class="bg-brand-bgLight p-6 rounded-2xl border border-gray-100 card-hover flex flex-col justify-between">
+          <div>
+            <span class="inline-block bg-brand-purple text-white text-[10px] font-extrabold uppercase px-3 py-1 rounded-full mb-3">MÓDULO 2</span>
+            <h3 class="text-lg font-bold text-brand-navy mb-3">Os Sinais Mais Usados</h3>
+            <ul class="text-xs text-brand-textSub space-y-1.5 mb-4">
+              <li class="flex items-center gap-1.5"><span class="text-brand-green font-bold">✔</span> Verso, Refrão e Ponte</li>
+              <li class="flex items-center gap-1.5"><span class="text-brand-green font-bold">✔</span> Final, Volta e Segura</li>
+              <li class="flex items-center gap-1.5"><span class="text-brand-green font-bold">✔</span> Crescer, Diminuir e Corta</li>
+              <li class="flex items-center gap-1.5"><span class="text-brand-green font-bold">✔</span> Improviso e Espontâneo</li>
+            </ul>
+          </div>
+          <div class="text-brand-purple text-xs font-bold flex items-center gap-1">
+            <span>✌️ Dicionário de Sinais</span>
+          </div>
+        </div>
+
+        <!-- Módulo 3 -->
+        <div class="bg-brand-bgLight p-6 rounded-2xl border border-gray-100 card-hover flex flex-col justify-between">
+          <div>
+            <span class="inline-block bg-brand-navy text-white text-[10px] font-extrabold uppercase px-3 py-1 rounded-full mb-3">MÓDULO 3</span>
+            <h3 class="text-lg font-bold text-brand-navy mb-3">Como Observar o Líder</h3>
+            <p class="text-xs text-brand-textSub leading-relaxed mb-4">
+              Técnicas de visão periférica para tocar olhando para o instrumento sem perder as instruções do dirigente.
+            </p>
+          </div>
+          <div class="text-brand-purple text-xs font-bold flex items-center gap-1">
+            <span>👁️ Percepção de Palco</span>
+          </div>
+        </div>
+
+        <!-- Módulo 4 -->
+        <div class="bg-brand-bgLight p-6 rounded-2xl border border-gray-100 card-hover flex flex-col justify-between">
+          <div>
+            <span class="inline-block bg-brand-purple text-white text-[10px] font-extrabold uppercase px-3 py-1 rounded-full mb-3">MÓDULO 4</span>
+            <h3 class="text-lg font-bold text-brand-navy mb-3">Treino Prático com Equipe</h3>
+            <p class="text-xs text-brand-textSub leading-relaxed mb-4">
+              Exercícios práticos de ensaio, alinhamento de banda e como evitar os erros mais comuns na aplicação.
+            </p>
+          </div>
+          <div class="text-brand-purple text-xs font-bold flex items-center gap-1">
+            <span>🎯 Aplicação em Ensaio</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== BÔNUS EXCLUSIVOS ==================== -->
+  <section id="bonus" class="py-20 bg-brand-bgLight border-y border-gray-100">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl font-black text-brand-navy mb-2">🎁 BÔNUS EXCLUSIVOS INCLUSOS</h2>
+        <p class="text-brand-textSub text-sm">Tudo o que você precisa para acelerar seu aprendizado</p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center card-hover">
+          <div class="text-3xl mb-3">📘</div>
+          <h3 class="font-bold text-brand-navy text-sm mb-2">PDF Completo em Alta Definição</h3>
+          <p class="text-xs text-brand-textSub">Material ilustrado detalhando cada sinal para consultar quando quiser.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center card-hover">
+          <div class="text-3xl mb-3">📌</div>
+          <h3 class="font-bold text-brand-navy text-sm mb-2">Guia Prático de Bolso</h3>
+          <p class="text-xs text-brand-textSub">Resumo rápido com os principais comandos para levar no celular.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center card-hover">
+          <div class="text-3xl mb-3">📋</div>
+          <h3 class="font-bold text-brand-navy text-sm mb-2">Checklist para o Ensaio</h3>
+          <p class="text-xs text-brand-textSub">Passo a passo para alinhar a comunicação com a sua banda antes do culto.</p>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm text-center card-hover">
+          <div class="text-3xl mb-3">🖼️</div>
+          <h3 class="font-bold text-brand-navy text-sm mb-2">Poster para Impressão A3</h3>
+          <p class="text-xs text-brand-textSub">Infográfico visual para fixar na parede da sala de ensaio da igreja.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== PARA QUEM É / PARA QUEM NÃO É ==================== -->
+  <section class="py-20 bg-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        
+        <!-- Para quem É -->
+        <div class="bg-green-50/60 border border-green-200/60 p-8 rounded-3xl">
+          <h3 class="text-xl font-black text-brand-navy mb-6 flex items-center gap-2">
+            <span class="text-brand-green text-2xl">✅</span> PARA QUEM É ESTE CURSO?
+          </h3>
+          <ul class="space-y-3 text-sm font-semibold text-brand-navy">
+            <li class="flex items-center gap-2"><span>🎸</span> Músicos (Teclado, Violão, Guitarra, Baixo, Bateria)</li>
+            <li class="flex items-center gap-2"><span>🎤</span> Vocalistas e Backing Vocals</li>
+            <li class="flex items-center gap-2"><span>👑</span> Líderes e Diretores Musicais</li>
+            <li class="flex items-center gap-2"><span>🎛️</span> Técnicos de som e Operadores de Mídia</li>
+            <li class="flex items-center gap-2"><span>⛪</span> Igrejas e Ministérios de Louvor inteiros</li>
+          </ul>
+        </div>
+
+        <!-- Para quem NÃO é -->
+        <div class="bg-red-50/60 border border-red-200/60 p-8 rounded-3xl">
+          <h3 class="text-xl font-black text-brand-navy mb-6 flex items-center gap-2">
+            <span class="text-red-500 text-2xl">❌</span> PARA QUEM NÃO É?
+          </h3>
+          <ul class="space-y-3 text-sm font-semibold text-brand-navy">
+            <li class="flex items-center gap-2"><span>🚫</span> Quem não toca ou não serve em ministério de igreja</li>
+            <li class="flex items-center gap-2"><span>🚫</span> Músicos que acham que já sabem tudo e não precisam melhorar</li>
+            <li class="flex items-center gap-2"><span>🚫</span> Quem procura formulas mágicas sem treinar nos ensaios</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DEPOIMENTOS ==================== -->
+  <section id="depoimentos" class="py-20 bg-brand-bgLight">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl font-black text-brand-navy mb-2">O QUE DIZEM NOSSOS ALUNOS</h2>
+        <p class="text-brand-textSub text-sm">Quem aplicou a linguagem de sinais aprovou no ministério</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm card-hover">
+          <div class="flex text-brand-gold mb-3">★★★★★</div>
+          <p class="text-xs text-brand-textMain leading-relaxed mb-4">
+            "O curso me ajudou demais! Hoje consigo tocar sem olhar o tempo todo pro papel e com muito mais segurança no altar."
+          </p>
+          <div class="font-bold text-xs text-brand-navy">— Juliana M. (Tecladista)</div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm card-hover">
+          <div class="flex text-brand-gold mb-3">★★★★★</div>
+          <p class="text-xs text-brand-textMain leading-relaxed mb-4">
+            "Simplesmente transformou a comunicação da nossa banda. Recomendo para todo líder de louvor!"
+          </p>
+          <div class="font-bold text-xs text-brand-navy">— Mateus L. (Líder de Louvor)</div>
+        </div>
+
+        <div class="bg-white p-6 rounded-2xl border border-gray-100 shadow-sm card-hover">
+          <div class="flex text-brand-gold mb-3">★★★★★</div>
+          <p class="text-xs text-brand-textMain leading-relaxed mb-4">
+            "Material prático e direto ao ponto. Fluidez total no culto de domingo depois do primeiro ensaio!"
+          </p>
+          <div class="font-bold text-xs text-brand-navy">— Gabriel R. (Baterista)</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== QUEM É LEANDRO CHAVES ==================== -->
+  <section class="py-20 bg-brand-navy text-white">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-5">
+          <img src="./img/Leandro.jpeg" alt="Leandro Chaves" class="rounded-3xl shadow-2xl border-4 border-white/10 w-full object-cover">
+        </div>
+
+        <div class="lg:col-span-7">
+          <span class="text-brand-purple font-bold text-xs tracking-wider uppercase mb-2 block">SEU MENTOR</span>
+          <h2 class="text-3xl sm:text-4xl font-black mb-6">QUEM É LEANDRO CHAVES?</h2>
+          
+          <ul class="space-y-4 text-sm sm:text-base text-gray-200 mb-8">
+            <li class="flex items-center gap-3">
+              <span class="text-brand-green text-xl">✔</span>
+              <span>Diretor Musical e Produtor</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="text-brand-green text-xl">✔</span>
+              <span>Mais de 15 anos de experiência servindo na igreja</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="text-brand-green text-xl">✔</span>
+              <span>Mais de 1.000 alunos formados no Brasil e Exterior</span>
+            </li>
+            <li class="flex items-center gap-3">
+              <span class="text-brand-green text-xl">✔</span>
+              <span>Milhões de visualizações ensinando música com propósito</span>
+            </li>
+          </ul>
+
+          <p class="text-xs text-gray-400 italic">
+            "Minha missão é capacitar músicos para servirem com o máximo de excelência e clareza no altar."
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+ <!-- ==================== GARANTIA COM SELO OFICIAL ==================== -->
+  <section class="py-16 bg-white overflow-hidden">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="bg-gradient-to-br from-amber-50/50 via-white to-amber-50/30 border-2 border-amber-200/60 p-8 sm:p-12 rounded-3xl shadow-xl relative flex flex-col md:flex-row items-center gap-8 md:gap-10 text-center md:text-left">
+        
+        <!-- SELO OFICIAL EM IMAGEM PNG (EXATAMENTE COMO A REFERÊNCIA) -->
+        <div class="flex-shrink-0 relative">
+          <img src="./img/selo1.png" alt="Selo de Garantia de 7 Dias" class="w-44 h-44 sm:w-48 sm:h-48 object-contain drop-shadow-2xl hover:scale-105 transition-transform duration-300">
+        </div>
+
+        <!-- CONTEÚDO DA GARANTIA -->
+        <div>
+          <span class="inline-block bg-amber-100 text-amber-900 border border-amber-300 font-extrabold text-[11px] uppercase px-3.5 py-1 rounded-full mb-3 shadow-sm">
+            🛡️ COMPRA TOTALMENTE SEGURA
+          </span>
+          <h3 class="text-2xl sm:text-3xl font-black text-brand-navy mb-3">
+            TESTE POR 7 DIAS COM RISCO ZERO!
+          </h3>
+          <p class="text-xs sm:text-sm text-brand-textSub leading-relaxed">
+            Tenho tanta certeza de que o curso <strong class="text-brand-navy">Linguagem de Sinais para Ministério de Louvor</strong> vai destravar a sua comunicação no altar que assumo todo o risco. Se em até 7 dias você assistir às aulas e achar que o material não é para você, basta me mandar uma mensagem e <strong class="text-brand-purple">devolvo 100% do seu investimento</strong>. Sem burocracia.
+          </p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SEÇÃO DA OFERTA / CHECKOUT FINAL COM TIMER ==================== -->
+  <section id="oferta" class="py-20 bg-brand-bgLight border-t border-gray-100">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      
+      <span class="inline-block bg-red-100 text-red-600 font-extrabold text-xs uppercase px-4 py-1.5 rounded-full mb-4">
+        ⏰ PROMOÇÃO VÁLIDA NAS PRÓXIMAS 8 HORAS
+      </span>
+
+      <h2 class="text-3xl sm:text-4xl font-black text-brand-navy mb-4">
+        GARANTA SEU ACESSO COM 76% DE DESCONTO
+      </h2>
+
+      <!-- Card da Oferta -->
+      <div class="bg-white p-8 sm:p-12 rounded-3xl shadow-xl border border-gray-100 max-w-2xl mx-auto my-8">
+        
+        <!-- Timer no Card Final -->
+        <div class="bg-red-50 border border-red-200 rounded-2xl p-4 mb-8">
+          <p class="text-xs font-bold text-red-600 uppercase tracking-wider mb-2">
+            ⚠️ O preço vai subir para R$ 197,00 quando o timer zerar:
+          </p>
+          <div class="flex justify-center items-center gap-3 font-black text-brand-navy">
+            <div class="bg-white border border-gray-200 px-3 py-1.5 rounded-xl shadow-sm text-2xl">
+              <span id="offer-hours">07</span><span class="text-[10px] font-bold text-gray-400 block -mt-1">HORAS</span>
+            </div>
+            <span class="text-red-500 font-bold text-xl">:</span>
+            <div class="bg-white border border-gray-200 px-3 py-1.5 rounded-xl shadow-sm text-2xl">
+              <span id="offer-minutes">59</span><span class="text-[10px] font-bold text-gray-400 block -mt-1">MIN</span>
+            </div>
+            <span class="text-red-500 font-bold text-xl">:</span>
+            <div class="bg-white border border-gray-200 px-3 py-1.5 rounded-xl shadow-sm text-2xl text-red-600">
+              <span id="offer-seconds">59</span><span class="text-[10px] font-bold text-gray-400 block -mt-1">SEG</span>
+            </div>
+          </div>
+        </div>
+
+        <ul class="text-left text-xs sm:text-sm font-semibold text-brand-navy space-y-3 mb-8 border-b border-gray-100 pb-8">
+          <li class="flex items-center justify-between">
+            <span>✅ Curso Completo de Linguagem de Sinais</span>
+            <span class="text-gray-400 font-normal">R$ 197</span>
+          </li>
+          <li class="flex items-center justify-between">
+            <span>✅ PDF Completo em Alta Definição</span>
+            <span class="text-brand-purple">INCLUSO</span>
+          </li>
+          <li class="flex items-center justify-between">
+            <span>✅ Guia de Bolso + Checklist do Ensaio</span>
+            <span class="text-brand-purple">INCLUSO</span>
+          </li>
+          <li class="flex items-center justify-between">
+            <span>✅ Poster A3 para Impressão</span>
+            <span class="text-brand-purple">INCLUSO</span>
+          </li>
+        </ul>
+
+        <div class="mb-8">
+          <span class="text-sm font-bold text-gray-400 line-through">De R$ 197,00</span>
+          <div class="text-xs uppercase font-bold text-brand-purple tracking-wide mt-1">Por apenas</div>
+          <div class="text-5xl font-black text-brand-green tracking-tight my-2">
+            R$ 47<span class="text-2xl font-bold">,00</span>
+          </div>
+          <span class="text-xs text-gray-500 font-medium">ou 10x de R$ 5,47 no cartão</span>
+        </div>
+
+        <a href="https://wa.me/5511983124023?text=Quero%20comprar%20o%20curso%20Linguagem%20de%20Sinais" target="_blank" class="btn-primary w-full text-center py-5 block text-lg uppercase tracking-wider mb-4">
+          QUERO APRENDER AGORA
+        </a>
+
+        <div class="flex justify-center gap-6 text-[11px] text-gray-500 font-semibold pt-2">
+          <span>🔒 Compra Segura</span>
+          <span>⚡ Acesso Imediato</span>
+          <span>🛡️ 7 Dias de Garantia</span>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==================== FAQ / DUVIDAS FREQUENTES ==================== -->
+  <section id="faq" class="py-20 bg-white">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-14">
+        <h2 class="text-3xl font-black text-brand-navy mb-2">PERGUNTAS FREQUENTES</h2>
+        <p class="text-brand-textSub text-sm">Tire suas dúvidas antes de garantir seu acesso</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <div class="bg-brand-bgLight p-6 rounded-2xl border border-gray-100">
+          <h3 class="font-bold text-brand-navy text-sm mb-2">O acesso é vitalício?</h3>
+          <p class="text-xs text-brand-textSub leading-relaxed">Sim! Você terá acesso ilimitado às videoaulas e aos materiais em PDF para consultar sempre que precisar.</p>
+        </div>
+
+        <div class="bg-brand-bgLight p-6 rounded-2xl border border-gray-100">
+          <h3 class="font-bold text-brand-navy text-sm mb-2">Posso assistir pelo celular?</h3>
+          <p class="text-xs text-brand-textSub leading-relaxed">Com certeza. O curso e todos os PDFs são 100% otimizados para smartphones, tablets e computadores.</p>
+        </div>
+
+        <div class="bg-brand-bgLight p-6 rounded-2xl border border-gray-100">
+          <h3 class="font-bold text-brand-navy text-sm mb-2">Em quanto tempo recebo o acesso?</h3>
+          <p class="text-xs text-brand-textSub leading-relaxed">O envio é imediato! Assim que o pagamento for confirmado, os dados de acesso chegam no seu e-mail/WhatsApp.</p>
+        </div>
+
+        <div class="bg-brand-bgLight p-6 rounded-2xl border border-gray-100">
+          <h3 class="font-bold text-brand-navy text-sm mb-2">Tem certificado?</h3>
+          <p class="text-xs text-brand-textSub leading-relaxed">Sim! Ao concluir todas as videoaulas do treinamento, você receberá um certificado digital de conclusão.</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-brand-navy border-t border-white/10 text-gray-400 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+      <a href="index.html" class="text-2xl font-black text-white">LEANDRO CHAVES<span class="text-brand-purple">.</span></a>
+      <p class="text-sm text-center">© 2026 Leandro - Todos os direitos reservados.</p>
+      <div class="flex gap-6 text-sm text-white font-medium">
+        <a href="https://www.instagram.com/leandro.chavees/" target="_blank" rel="noopener noreferrer" class="hover:text-brand-green transition-colors">Instagram</a>
+        <a href="https://www.youtube.com/@LeandroChaveeskeys" target="_blank" rel="noopener noreferrer" class="hover:text-brand-green transition-colors">YouTube</a>
+        <a href="https://wa.me/5511983124023" target="_blank" rel="noopener noreferrer" class="hover:text-brand-green transition-colors">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== SCRIPTS (MENU MOBILE + TIMER) ==================== -->
+  <script>
+    // --- LÓGICA DO MENU MOBILE ---
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileLinks = document.querySelectorAll('.mobile-link');
+
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.toggle('hidden');
+      });
+
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+        });
+      });
+    }
+
+    // --- LÓGICA DO TIMER REVERSO (8 HORAS) ---
+    function startCountdown() {
+      const DURATION_IN_SECONDS = 8 * 60 * 60; // 8 horas
+      let remainingTime = localStorage.getItem('course_timer_end');
+      const now = Math.floor(Date.now() / 1000);
+
+      if (!remainingTime || parseInt(remainingTime) < now) {
+        remainingTime = now + DURATION_IN_SECONDS;
+        localStorage.setItem('course_timer_end', remainingTime);
+      }
+
+      function updateDisplay() {
+        const currentTime = Math.floor(Date.now() / 1000);
+        let secondsLeft = parseInt(remainingTime) - currentTime;
+
+        if (secondsLeft <= 0) {
+          // Reinicia o ciclo se expirar
+          remainingTime = Math.floor(Date.now() / 1000) + DURATION_IN_SECONDS;
+          localStorage.setItem('course_timer_end', remainingTime);
+          secondsLeft = DURATION_IN_SECONDS;
+        }
+
+        const h = Math.floor(secondsLeft / 3600);
+        const m = Math.floor((secondsLeft % 3600) / 60);
+        const s = secondsLeft % 60;
+
+        const format = num => String(num).padStart(2, '0');
+
+        // Atualiza os elementos da Hero
+        const heroH = document.getElementById('hero-hours');
+        const heroM = document.getElementById('hero-minutes');
+        const heroS = document.getElementById('hero-seconds');
+        if (heroH && heroM && heroS) {
+          heroH.textContent = format(h);
+          heroM.textContent = format(m);
+          heroS.textContent = format(s);
+        }
+
+        // Atualiza os elementos da Oferta Final
+        const offerH = document.getElementById('offer-hours');
+        const offerM = document.getElementById('offer-minutes');
+        const offerS = document.getElementById('offer-seconds');
+        if (offerH && offerM && offerS) {
+          offerH.textContent = format(h);
+          offerM.textContent = format(m);
+          offerS.textContent = format(s);
+        }
+      }
+
+      updateDisplay();
+      setInterval(updateDisplay, 1000);
+    }
+
+    // Inicia a contagem ao carregar a página
+    document.addEventListener('DOMContentLoaded', startCountdown);
+  </script>
+
+</body>
+</html>
